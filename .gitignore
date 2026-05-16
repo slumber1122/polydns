@@ -1,0 +1,5 @@
+.superpowers/
+.polydns/
+*.exe
+*.test
+/bin/
