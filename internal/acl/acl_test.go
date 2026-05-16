@@ -67,8 +67,8 @@ func TestAddWallet(t *testing.T) {
 }
 
 func TestBidirectionalCheck(t *testing.T) {
-	localACL := New([]string{"0xLocal1", "0xLocal2"})
-	remoteACL := New([]string{"0xRemote1", "0xRemote2"})
+	localACL := New([]string{"0xRemote1", "0xRemote2"})
+	remoteACL := New([]string{"0xLocal1", "0xLocal2"})
 
 	if !BidirectionalCheck(localACL, "0xRemote1", remoteACL, "0xLocal1") {
 		t.Errorf("Expected bidirectional check to pass when both ACLs allow each other")
