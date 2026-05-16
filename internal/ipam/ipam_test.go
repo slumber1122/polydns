@@ -1,6 +1,7 @@
 package ipam
 
 import (
+	"net"
 	"testing"
 )
 
@@ -50,21 +51,21 @@ func TestAllocateInRange(t *testing.T) {
 
 	for _, test := range tests {
 		ip := Allocate(test.wallet, test.name)
-
-		// Check that IP starts with "100."
-		if ip[0] != '1' || ip[1] != '0' || ip[2] != '0' || ip[3] != '.' {
-			t.Errorf("Expected IP to start with '100.', got %s", ip)
+		parsedIP := net.ParseIP(ip)
+		if parsedIP == nil {
+			t.Errorf("Expected valid IP, got %s", ip)
+			continue
 		}
 
-		// Check that IP is in valid format
-		if len(ip) != 11 { // 100.X.Y.Z is 11 characters
-			t.Errorf("Expected IP format '100.X.Y.Z', got %s", ip)
+		firstOctet := parsedIP[12] // First octet
+		secondOctet := parsedIP[13] // Second octet
+
+		if firstOctet != 100 {
+			t.Errorf("Expected first octet 100, got %d", firstOctet)
 		}
 
-		// Check second octet is between 64 and 127
-		secondOctet := ip[4] - '0'
 		if secondOctet < 64 || secondOctet > 127 {
-			t.Errorf("Expected second octet between 64 and 127, got %c", ip[4])
+			t.Errorf("Expected second octet between 64 and 127, got %d", secondOctet)
 		}
 	}
 }
