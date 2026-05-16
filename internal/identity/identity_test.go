@@ -1,7 +1,7 @@
 package identity
 
 import (
-	"crypto/ecdsa"
+	"encoding/hex"
 	"testing"
 
 	"github.com/ethereum/go-ethereum/crypto"
@@ -76,7 +76,7 @@ func TestLoadPrivateKey(t *testing.T) {
 
 	// Export to hex
 	hexKey := crypto.FromECDSA(privateKey1)
-	hexString := "0x" + crypto.EncodeToString(hexKey)
+	hexString := "0x" + hex.EncodeToString(hexKey)
 
 	// Load back
 	privateKey2, err := LoadPrivateKey(hexString)
