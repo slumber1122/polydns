@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"log"
 	"sync"
+	"time"
 
 	"github.com/slumber1122/polydns/internal/acl"
 	"github.com/slumber1122/polydns/internal/discovery"
@@ -90,6 +91,22 @@ func (d *Daemon) Run(ctx context.Context) error {
 	}
 
 	statusCh := disc.ListenOnlineStatus(ctx)
+
+	// Periodically re-broadcast so new peers can discover us
+	go func() {
+		ticker := time.NewTicker(10 * time.Second)
+		defer ticker.Stop()
+		for {
+			select {
+			case <-ticker.C:
+				if err := disc.BroadcastOnlineStatus(ctx, status); err != nil {
+					log.Printf("warning: re-broadcast: %v", err)
+				}
+			case <-ctx.Done():
+				return
+			}
+		}
+	}()
 
 	for {
 		select {

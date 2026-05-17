@@ -15,5 +15,3 @@ RUN apk add --no-cache wireguard-tools iptables
 
 COPY --from=builder /polydns /usr/local/bin/polydns
 COPY --from=builder /polydns-bootstrap /usr/local/bin/polydns-bootstrap
-
-CMD ["--help"]

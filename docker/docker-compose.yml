@@ -19,7 +19,7 @@ services:
     build:
       context: ..
       dockerfile: docker/Dockerfile
-    command: ["up"]
+    command: ["/usr/local/bin/polydns", "up"]
     depends_on:
       - bootstrap
     networks:
@@ -37,7 +37,7 @@ services:
     build:
       context: ..
       dockerfile: docker/Dockerfile
-    command: ["up"]
+    command: ["/usr/local/bin/polydns", "up"]
     depends_on:
       - bootstrap
     networks:
