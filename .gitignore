@@ -3,3 +3,6 @@
 *.exe
 *.test
 /bin/
+/polydns
+/polydns-bootstrap
+docker/node*-config/
