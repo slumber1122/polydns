@@ -55,6 +55,12 @@ Tests use standard `go test`. The tunnel module's `TestGenerateKeyPair` requires
 
 ## Docker
 
+One-command dev environment:
+
 ```bash
-cd docker && docker-compose up    # Launches bootstrap + 2 test nodes
+bash docker/start-dev.sh          # Build, configure, and launch bootstrap + 2 nodes
+cd docker && sudo docker compose logs -f node1  # Watch logs
+cd docker && sudo docker compose down            # Tear down
 ```
+
+The script auto-generates WireGuard keys, wallet keys, configs with mutual ACL, and starts all three containers. Node configs are written to `docker/node{1,2}-config/` (gitignored).
