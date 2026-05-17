@@ -1,11 +1,9 @@
-version: "3.8"
-
 services:
   bootstrap:
     build:
       context: ..
       dockerfile: docker/Dockerfile
-    command: polydns-bootstrap 9400
+    command: ["/usr/local/bin/polydns-bootstrap", "9400"]
     ports:
       - "9400:9400"
     networks:
